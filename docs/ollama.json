@@ -1,0 +1,87 @@
+{
+  "mode": "ollama",
+  "models": {
+    "swift": "smollm2:135m",
+    "atlas": "qwen2.5:0.5b"
+  },
+  "results": [
+    {
+      "model": "swift",
+      "prompt": "What is the capital of France? Reply with only the answer.",
+      "answer": "The capital of France is Paris.",
+      "correct": false,
+      "ms": 688.7
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the capital of Japan? Reply with only the answer.",
+      "answer": "The capital of Japan is Tokyo.",
+      "correct": false,
+      "ms": 150.5
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the chemical formula for water? Reply with only the answer.",
+      "answer": "The chemical formula for water (H2O) consists of two hydrogen atoms bonded to one oxygen atom in a double bond. This double bond forms when molecules containing",
+      "correct": false,
+      "ms": 417.4
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the capital of Italy? Reply with only the answer.",
+      "answer": "The capital of Italy is Rome.",
+      "correct": false,
+      "ms": 165.1
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of France? Reply with only the answer.",
+      "answer": "Paris",
+      "correct": true,
+      "ms": 1078.3
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of Japan? Reply with only the answer.",
+      "answer": "Tokyo",
+      "correct": true,
+      "ms": 201.4
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the chemical formula for water? Reply with only the answer.",
+      "answer": "H2O",
+      "correct": true,
+      "ms": 219.9
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of Italy? Reply with only the answer.",
+      "answer": " Rome",
+      "correct": true,
+      "ms": 184.6
+    }
+  ],
+  "fallback": "swift,atlas",
+  "trace": "21d44564613c3f8a6bdb538c1c8ab4d0",
+  "analytics": [
+    {
+      "model": "atlas",
+      "requests": 5,
+      "avg_ms": 390.8,
+      "p95": 916.6,
+      "quality": 100.0,
+      "micro": 752,
+      "hits": 0
+    },
+    {
+      "model": "swift",
+      "requests": 5,
+      "avg_ms": 353.2,
+      "p95": 614.8,
+      "quality": 0.0,
+      "micro": 332,
+      "hits": 0
+    }
+  ]
+}

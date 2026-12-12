@@ -1,0 +1,87 @@
+{
+  "mode": "simulation",
+  "models": {
+    "swift": "swift",
+    "atlas": "atlas"
+  },
+  "results": [
+    {
+      "model": "swift",
+      "prompt": "What is the capital of France? Reply with only the answer.",
+      "answer": "Paris",
+      "correct": true,
+      "ms": 46.1
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the capital of Japan? Reply with only the answer.",
+      "answer": "Tokyo",
+      "correct": true,
+      "ms": 44.5
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the chemical formula for water? Reply with only the answer.",
+      "answer": "HO",
+      "correct": false,
+      "ms": 44.8
+    },
+    {
+      "model": "swift",
+      "prompt": "What is the capital of Italy? Reply with only the answer.",
+      "answer": "Rome",
+      "correct": true,
+      "ms": 45.0
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of France? Reply with only the answer.",
+      "answer": "Paris",
+      "correct": true,
+      "ms": 106.0
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of Japan? Reply with only the answer.",
+      "answer": "Tokyo",
+      "correct": true,
+      "ms": 95.1
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the chemical formula for water? Reply with only the answer.",
+      "answer": "H2O",
+      "correct": true,
+      "ms": 95.6
+    },
+    {
+      "model": "atlas",
+      "prompt": "What is the capital of Italy? Reply with only the answer.",
+      "answer": "Rome",
+      "correct": true,
+      "ms": 98.9
+    }
+  ],
+  "fallback": "swift,atlas",
+  "trace": "59ea2e6a3c4642fb6e37d0df42e23a85",
+  "analytics": [
+    {
+      "model": "atlas",
+      "requests": 6,
+      "avg_ms": 96.5,
+      "p95": 107.5,
+      "quality": 100.0,
+      "micro": 832,
+      "hits": 0
+    },
+    {
+      "model": "swift",
+      "requests": 9,
+      "avg_ms": 52.8,
+      "p95": 106.1,
+      "quality": 75.0,
+      "micro": 252,
+      "hits": 1
+    }
+  ]
+}
