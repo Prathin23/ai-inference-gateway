@@ -1,0 +1,53 @@
+name: relay
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: lab, POSTGRES_PASSWORD: lab, POSTGRES_DB: app}
+    volumes: [records:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d app"]
+      interval: 3s
+      retries: 30
+  cache:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 30
+  router:
+    build: {context: ., dockerfile: router.Dockerfile}
+  swift:
+    build: {context: ., dockerfile: simulator.Dockerfile}
+    environment: {NAME: swift}
+  atlas:
+    build: {context: ., dockerfile: simulator.Dockerfile}
+    environment: {NAME: atlas}
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment: {COLLECTOR_OTLP_ENABLED: "true"}
+    ports: ["127.0.0.1:16686:16686"]
+  api:
+    build: .
+    environment:
+      SWIFT_URL: ${SWIFT_URL:-http://swift:8000/v1}
+      ATLAS_URL: ${ATLAS_URL:-http://atlas:8000/v1}
+      SWIFT_MODEL: ${SWIFT_MODEL:-swift}
+      ATLAS_MODEL: ${ATLAS_MODEL:-atlas}
+      SWIFT_KEY: ${SWIFT_KEY:-}
+      ATLAS_KEY: ${ATLAS_KEY:-}
+      DEMO_TOKEN: ${DEMO_TOKEN:-demo-local}
+      DAILY_MICRO: ${DAILY_MICRO:-500000}
+    ports: ["127.0.0.1:8101:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_healthy}
+      router: {condition: service_started}
+      swift: {condition: service_started}
+      atlas: {condition: service_started}
+      jaeger: {condition: service_started}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      retries: 36
+volumes:
+  records:

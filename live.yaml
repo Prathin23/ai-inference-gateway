@@ -1,0 +1,18 @@
+services:
+  api:
+    environment:
+      SWIFT_URL: http://swift:11434/v1
+      ATLAS_URL: http://atlas:11434/v1
+      SWIFT_MODEL: smollm2:135m
+      ATLAS_MODEL: qwen2.5:0.5b
+  swift:
+    image: ollama/ollama:0.12.3
+    build: !reset null
+    volumes: [swift_models:/root/.ollama]
+  atlas:
+    image: ollama/ollama:0.12.3
+    build: !reset null
+    volumes: [atlas_models:/root/.ollama]
+volumes:
+  swift_models:
+  atlas_models:
